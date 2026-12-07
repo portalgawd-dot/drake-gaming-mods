@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAKE GAMING MODS | Premium Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#services" class="brand">
+        <div class="brand-box">D</div>
+        <div class="brand-text">
+          <span class="brand-title">DRAKE</span>
+          <span class="brand-sub">GAMING MODS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#diamonds">Diamonds</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="notifBtn" class="btn-outline hidden" type="button" title="Notifications">
+          🔔 <span id="notifBadge" class="notif-badge hidden">0</span>
+        </button>
+        <button id="ordersBtn" class="btn-outline hidden" type="button">Orders</button>
+        <button id="adminBtn" class="btn-outline hidden" type="button">Admin Panel</button>
+        <button id="authBtn" class="btn-outline" type="button">Sign in</button>
+        <button id="cartBtn" class="btn-white-pill" type="button">
+          Cart <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authGate" class="auth-gate">
+      <p class="eyebrow">ACCESS REQUIRED</p>
+      <h1>Sign in to view <span class="outline-text">services.</span></h1>
+      <p>Create your DRAKE GAMING MODS account with Google or Email OTP, or sign in with your username to unlock all services, diamonds, and cart.</p>
+      <div class="gate-actions">
+        <button id="gateLoginBtn" class="btn-white-pill" type="button">Sign In / Create Account</button>
+      </div>
+    </section>
+
+    <div id="protectedContent" class="hidden">
+    <div id="catalogSections"></div>
+
+    <section id="support" class="section support-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">03 — CUSTOMER SUPPORT</p>
+          <h2 class="section-title">Need <span class="outline-text">help?</span></h2>
+        </div>
+        <p class="section-note">Reach out directly for order verification or account support.</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card">
+          <span class="card-code">SUPPORT / EMAIL</span>
+          <h3>Official Email</h3>
+          <p id="supportEmailText">support@drakegamingmods.com</p>
+        </div>
+        <a id="supportWaLink" href="https://wa.me/919122995312" target="_blank" rel="noopener" class="support-card">
+          <span class="card-code">SUPPORT / WHATSAPP</span>
+          <h3>WhatsApp Desk</h3>
+          <p>+91 9122995312</p>
+        </a>
+        <a id="supportTgLink" href="https://t.me/shubhadii" target="_blank" rel="noopener" class="support-card">
+          <span class="card-code">SUPPORT / TELEGRAM</span>
+          <h3>Telegram</h3>
+          <p>@shubhadii</p>
+        </a>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="drawer hidden">
+    <div class="drawer-backdrop" data-close="cart"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">YOUR ORDER</p>
+          <h3>Shopping Cart</h3>
+        </div>
+        <button class="icon-btn" data-close="cart" type="button">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <p class="checkout-hint">Choose 1 channel to send your order & username:</p>
+        <div class="checkout-actions">
+          <button id="buyWaBtn" class="btn-white-full" type="button">Buy via WhatsApp</button>
+          <button id="buyTgBtn" class="btn-outline-full" type="button">Buy via Telegram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="auth"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">DRAKE GAMING MODS</p>
+          <h3 id="authTitle">Sign in to your account</h3>
+        </div>
+        <button class="icon-btn" data-close="auth" type="button">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login" type="button">Login</button>
+        <button class="tab-btn" data-tab="signup" type="button">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <label>
+          <span>Username</span>
+          <input type="text" id="loginUsername" placeholder="Enter your username" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </label>
+        <button class="btn-white-full" type="submit">Sign In</button>
+      </form>
+
+      <!-- Signup Flow -->
+      <div id="signupFlow" class="auth-form hidden">
+        <button id="googleBtn" class="btn-outline-full google-btn" type="button">
+          Continue with Google
+        </button>
+
+        <div class="divider"><span>OR WITH EMAIL OTP</span></div>
+
+        <div id="emailStep">
+          <label>
+            <span>Email Address</span>
+            <input type="email" id="signupEmail" placeholder="you@gmail.com" />
+          </label>
+          <button id="sendOtpBtn" class="btn-white-full" type="button">Send OTP</button>
+        </div>
+
+        <div id="otpStep" class="hidden">
+          <label>
+            <span>Enter 6-Digit OTP</span>
+            <input type="text" id="signupOtp" placeholder="123456" maxlength="6" />
+          </label>
+          <button id="verifyOtpBtn" class="btn-white-full" type="button">Verify OTP</button>
+        </div>
+
+        <form id="setupStep" class="hidden">
+          <p class="lock-note">Username is permanent and cannot be changed later.</p>
+          <label>
+            <span>Create Username</span>
+            <input type="text" id="setupUsername" placeholder="e.g. drake_player" required />
+          </label>
+          <label>
+            <span>Create Password</span>
+            <input type="password" id="setupPassword" placeholder="Min 6 characters" required />
+          </label>
+          <button class="btn-white-full" type="submit">Create DRAKE Account</button>
+        </form>
+      </div>
+
+      <p id="authStatus" class="status-msg"></p>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="ordersModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="orders"></div>
+    <div class="modal-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">ORDER HISTORY</p>
+          <h3>Your Orders</h3>
+        </div>
+        <button class="icon-btn" data-close="orders" type="button">✕</button>
+      </div>
+      <div id="ordersContent" class="admin-content">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notifModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="notif"></div>
+    <div class="modal-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">LIVE FEED</p>
+          <h3>Notifications & Activity</h3>
+        </div>
+        <button class="icon-btn" data-close="notif" type="button">✕</button>
+      </div>
+      <div id="notifContent" class="admin-content">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="admin"></div>
+    <div class="modal-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">ADMIN PANEL</p>
+          <h3>Users & Orders</h3>
+        </div>
+        <button class="icon-btn" data-close="admin" type="button">✕</button>
+      </div>
+      <div id="adminContent" class="admin-content">Loading...</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
