@@ -1,0 +1,13 @@
+{
+  "name": "drake-gaming-mods",
+  "version": "1.0.0",
+  "description": "DRAKE GAMING MODS - Monochrome Glow Selling Panel",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
